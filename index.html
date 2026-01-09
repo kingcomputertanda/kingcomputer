@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>King Computer – Powering You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  scroll-behavior: smooth;
+}
+
+/* section parallax */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+/* reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CCTV scan line */
+.scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(34,211,238,0.4) 50%, transparent 100%);
+  animation: scan 4s linear infinite;
+  pointer-events: none; 
+}
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* general overlay */
+.overlay {
+  background-color: rgba(0,0,0,0.55);
+  position: absolute;
+  inset: 0;
+}
+</style>
+</head>
+
+<body class="bg-black text-white overflow-x-hidden">
+
+<!-- HERO -->
+<section class="h-screen flex items-center justify-center relative">
+  <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-purple-600/20 to-pink-500/20"></div>
+  <div class="relative z-10 text-center px-6">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4 animate-bounce">
+      KING <span class="text-cyan-400">COMPUTER</span>
+    </h1>
+    <p class="text-gray-300 text-lg max-w-xl mx-auto">
+      CCTV • Laptop • PC • Insurance • Electrical • Solar
+    </p>
+    <button id="exploreBtn" class="mt-8 px-10 py-4 rounded-2xl bg-cyan-500 text-black font-bold">
+      Explore Services ↓
+    </button>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+
+<!-- ROW 1 -->
+<section class="h-screen grid md:grid-cols-2 relative">
+  <div class="relative parallax-bg scan overflow-hidden" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-cyan-400 mb-4">CCTV & Security</h2>
+        <p class="text-gray-200 max-w-md">Smart surveillance & monitoring solutions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-purple-400 mb-4">Laptop & PC</h2>
+        <p class="text-gray-200 max-w-md">High-performance builds & repairs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW 2 -->
+<section class="h-screen grid md:grid-cols-2 relative">
+  <div class="relative parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1556740749-887f6717d7e4');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-pink-400 mb-4">Insurance</h2>
+        <p class="text-gray-200 max-w-md">Computer & device insurance with peace of mind.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1546435770-a3e426bf472b');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-yellow-400 mb-4">Accessories</h2>
+        <p class="text-gray-200 max-w-md">Electrical & power accessories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW 3 -->
+<section class="h-screen grid md:grid-cols-2 relative">
+  <div class="relative parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-green-400 mb-4">Solar Power</h2>
+        <p class="text-gray-200 max-w-md">Energy-efficient solar solutions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1581090700227-1e37b190418e');">
+    <div class="overlay"></div>
+    <div class="relative z-10 h-full flex items-center px-12 reveal">
+      <div>
+        <h2 class="text-4xl font-bold text-slate-300 mb-4">Support</h2>
+        <p class="text-gray-200 max-w-md">Fast repair & trusted technical help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section>
+<!-- CTA -->
+<section class="py-32 text-center bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 relative">
+  <div class="max-w-xl mx-auto reveal">
+    <h2 class="text-4xl font-bold mb-6 text-white">Power Up With King Computer</h2>
+    <p class="text-gray-400 mb-8">Trusted technology partner since day one.</p>
+    <a href="tel:+919465810000" 
+       class="inline-block px-12 py-5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold transition transform hover:scale-105">
+       Call Now
+    </a>
+  </div>
+</section>
+
+<footer class="py-10 text-center text-gray-500">
+© 2026 King Computer
+</footer>
+
+<script>
+/* reveal animation */
+const reveals = document.querySelectorAll('.reveal');
+window.addEventListener('scroll', () => {
+  reveals.forEach(el => {
+    if(el.getBoundingClientRect().top < window.innerHeight - 100){
+      el.classList.add('active');
+    }
+  });
+});
+
+/* smooth scroll button */
+document.getElementById("exploreBtn").addEventListener("click", () => {
+  document.getElementById("services").scrollIntoView({behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
